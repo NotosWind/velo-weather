@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
 import io.github.notoswind.veloweather.R
 import io.github.notoswind.veloweather.data.local.entity.Weather
 import io.github.notoswind.veloweather.databinding.FragmentCurrentWeatherBinding
@@ -15,18 +14,19 @@ import io.github.notoswind.veloweather.ui.common.HourStripAdapter
 import io.github.notoswind.veloweather.ui.common.WeatherFormatter
 import io.github.notoswind.veloweather.ui.common.appViewModels
 import io.github.notoswind.veloweather.ui.common.collectWhenStarted
-import io.github.notoswind.veloweather.ui.common.drawable
 import io.github.notoswind.veloweather.ui.common.formatTemperature
 import io.github.notoswind.veloweather.ui.common.hide
 import io.github.notoswind.veloweather.ui.common.label
 import io.github.notoswind.veloweather.ui.common.localTime
 import io.github.notoswind.veloweather.ui.common.message
+import io.github.notoswind.veloweather.ui.common.openScreen
 import io.github.notoswind.veloweather.ui.common.show
 import io.github.notoswind.veloweather.ui.common.showError
 import io.github.notoswind.veloweather.ui.common.showLoading
 import io.github.notoswind.veloweather.ui.common.showMessage
 import io.github.notoswind.veloweather.ui.common.toHourItem
 import io.github.notoswind.veloweather.ui.common.windArrowRotation
+import io.github.notoswind.veloweather.ui.scene.WeatherScene
 import java.time.format.DateTimeFormatter
 
 /** Главный экран: погода в выбранном городе и совет, на чём ехать в ближайшую смену. */
@@ -107,7 +107,7 @@ class CurrentWeatherFragment : Fragment(R.layout.fragment_current_weather) {
 
         binding.cityName.text = state.city.name
         binding.temperature.text = formatTemperature(weather.temperature)
-        binding.weatherIcon.setImageResource(weather.icon.drawable)
+        binding.scene.scene = WeatherScene.of(weather, state.now.hour, state.advice)
         binding.condition.setText(weather.condition.label)
         binding.feelsLike.text =
             getString(R.string.feels_like, formatTemperature(weather.feelsLike))
@@ -145,5 +145,5 @@ class CurrentWeatherFragment : Fragment(R.layout.fragment_current_weather) {
         pressureMetric.metricValue.text = formatter.pressure(weather.pressure)
     }
 
-    private fun openCities() = findNavController().navigate(R.id.cityListFragment)
+    private fun openCities() = openScreen(R.id.cityListFragment)
 }

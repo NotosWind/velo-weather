@@ -5,25 +5,41 @@ import io.github.notoswind.veloweather.R
 import io.github.notoswind.veloweather.data.local.dao.TransportDao
 import io.github.notoswind.veloweather.data.local.entity.RideConditions
 import io.github.notoswind.veloweather.data.local.entity.Transport
+import io.github.notoswind.veloweather.data.photo.PhotoStorage
 import io.github.notoswind.veloweather.data.settings.SettingsRepository
 import io.github.notoswind.veloweather.domain.TransportCategory
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 
 /** Гараж курьера. */
 class TransportRepository(
     private val context: Context,
     private val transportDao: TransportDao,
+    private val photos: PhotoStorage,
     private val settings: SettingsRepository,
 ) {
     val transports: Flow<List<Transport>> = transportDao.observeAll()
 
     suspend fun getById(id: Long): Transport? = transportDao.getById(id)
 
+    /** Сохраняет транспорт. Прежняя фотография удаляется, если её заменили. */
     suspend fun save(transport: Transport) {
-        if (transport.id == 0L) transportDao.insert(transport) else transportDao.update(transport)
+        if (transport.id == 0L) {
+            transportDao.insert(transport)
+            return
+        }
+        val oldPhoto = transportDao.getById(transport.id)?.photoFileName
+        transportDao.update(transport)
+        if (oldPhoto != null && oldPhoto != transport.photoFileName) photos.delete(oldPhoto)
     }
 
-    suspend fun delete(transport: Transport) = transportDao.delete(transport)
+    suspend fun delete(transport: Transport) {
+        transportDao.delete(transport)
+        transport.photoFileName?.let { photos.delete(it) }
+    }
+
+    suspend fun deleteUnusedPhotos() =
+        photos.deleteUnused(transports.first().mapNotNullTo(mutableSetOf()) { it.photoFileName })
 
     /** При первом запуске кладёт в гараж по одному примеру каждой категории. */
     suspend fun addDefaultsOnce() {

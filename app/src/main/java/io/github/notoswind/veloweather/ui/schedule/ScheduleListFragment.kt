@@ -2,11 +2,9 @@ package io.github.notoswind.veloweather.ui.schedule
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModel
-import androidx.navigation.fragment.findNavController
 import io.github.notoswind.veloweather.R
 import io.github.notoswind.veloweather.data.local.entity.WorkSchedule
 import io.github.notoswind.veloweather.data.repository.ScheduleRepository
@@ -18,6 +16,7 @@ import io.github.notoswind.veloweather.ui.common.appViewModels
 import io.github.notoswind.veloweather.ui.common.collectWhenStarted
 import io.github.notoswind.veloweather.ui.common.formatShift
 import io.github.notoswind.veloweather.ui.common.formatWorkDays
+import io.github.notoswind.veloweather.ui.common.openScreen
 import io.github.notoswind.veloweather.ui.common.setEmptyState
 
 class ScheduleListViewModel(repository: ScheduleRepository) : ViewModel() {
@@ -53,6 +52,5 @@ class ScheduleListFragment : Fragment(R.layout.fragment_list) {
         ),
     )
 
-    private fun openEditor(id: Long) = findNavController()
-        .navigate(R.id.scheduleEditFragment, bundleOf(EditViewModel.ARG_ID to id))
+    private fun openEditor(id: Long) = openScreen(R.id.scheduleEditFragment, id)
 }

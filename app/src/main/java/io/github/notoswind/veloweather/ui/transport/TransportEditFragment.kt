@@ -1,9 +1,17 @@
 package io.github.notoswind.veloweather.ui.transport
 
+import android.content.ActivityNotFoundException
 import android.os.Bundle
 import android.view.View
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
+import androidx.activity.result.contract.ActivityResultContracts.TakePicture
+import androidx.annotation.StringRes
+import androidx.core.view.isVisible
 import androidx.lifecycle.createSavedStateHandle
+import coil3.load
 import com.google.android.material.slider.Slider
+import com.google.android.material.snackbar.Snackbar
 import io.github.notoswind.veloweather.R
 import io.github.notoswind.veloweather.data.local.entity.RideConditions
 import io.github.notoswind.veloweather.data.local.entity.Transport
@@ -13,6 +21,7 @@ import io.github.notoswind.veloweather.domain.TransportCategory
 import io.github.notoswind.veloweather.ui.common.EditFragment
 import io.github.notoswind.veloweather.ui.common.WeatherFormatter
 import io.github.notoswind.veloweather.ui.common.appViewModels
+import io.github.notoswind.veloweather.ui.common.collectWhenStarted
 import io.github.notoswind.veloweather.ui.common.formatDecimal
 import io.github.notoswind.veloweather.ui.common.formatTemperature
 import io.github.notoswind.veloweather.ui.common.requireText
@@ -21,11 +30,21 @@ import io.github.notoswind.veloweather.ui.common.requireText
 class TransportEditFragment : EditFragment<Transport>(R.layout.fragment_transport_edit) {
 
     override val viewModel by appViewModels {
-        TransportEditViewModel(createSavedStateHandle(), it.transportRepository, it.settingsRepository)
+        TransportEditViewModel(
+            createSavedStateHandle(), it.transportRepository, it.settingsRepository, it.photoStorage
+        )
     }
     override val deleteQuestion = R.string.transport_delete_question
 
     private lateinit var binding: FragmentTransportEditBinding
+
+    /** Системное окно выбора: приложение видит только тот снимок, который выбрал пользователь. */
+    private val photoPicker = registerForActivityResult(PickVisualMedia()) { uri ->
+        if (uri != null) viewModel.importPhoto(uri)
+    }
+    private val camera = registerForActivityResult(TakePicture()) { isSaved ->
+        if (isSaved) viewModel.onPhotoTaken()
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding = FragmentTransportEditBinding.bind(view)
@@ -35,6 +54,18 @@ class TransportEditFragment : EditFragment<Transport>(R.layout.fragment_transpor
             slider.addOnChangeListener { _, _, _ -> updateLabels() }
         }
         binding.saveButton.setOnClickListener { save() }
+        binding.takePhotoButton.setOnClickListener { takePhoto() }
+        binding.pickPhotoButton.setOnClickListener {
+            photoPicker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly))
+        }
+        binding.removePhotoButton.setOnClickListener { viewModel.setPhoto(null) }
+        collectWhenStarted(viewModel.photoFileName) { showPhoto(it) }
+        collectWhenStarted(viewModel.photoFailed) { failed ->
+            if (failed) {
+                showMessage(R.string.photo_failed)
+                viewModel.onPhotoFailureShown()
+            }
+        }
     }
 
     /** Ползунки восстанавливают положение после поворота, подписи к ним обновляем здесь. */
@@ -54,11 +85,27 @@ class TransportEditFragment : EditFragment<Transport>(R.layout.fragment_transpor
             showConditions(TransportRepository.defaultConditions(selectedCategory()))
             return
         }
+        viewModel.setPhoto(item.photoFileName)
         binding.categoryGroup.check(chipId(item.category))
         binding.model.setText(item.model)
         binding.description.setText(item.description)
         showConditions(item.conditions)
     }
+
+    private fun takePhoto() = try {
+        camera.launch(viewModel.createCameraUri())
+    } catch (_: ActivityNotFoundException) {
+        showMessage(R.string.photo_no_camera)
+    }
+
+    private fun showPhoto(name: String?) {
+        binding.photo.isVisible = name != null
+        binding.removePhotoButton.isVisible = name != null
+        binding.photo.load(name?.let(viewModel::photoFile))
+    }
+
+    private fun showMessage(@StringRes text: Int) =
+        Snackbar.make(binding.root, text, Snackbar.LENGTH_LONG).show()
 
     private fun showConditions(conditions: RideConditions) {
         binding.minTemperature.setClamped(conditions.minTemperature.toFloat())

@@ -132,6 +132,13 @@
     <string name="category_bicycle">Велосипед</string>
     <string name="category_ebike">Электровелосипед</string>
     <string name="category_pmd">СИМ</string>
+    <string name="transport_photo">Фотография транспорта</string>
+    <string name="photo_empty">Нет фотографии</string>
+    <string name="photo_take">Снять</string>
+    <string name="photo_pick">Выбрать фото</string>
+    <string name="photo_remove">Убрать</string>
+    <string name="photo_failed">Не удалось открыть фотографию</string>
+    <string name="photo_no_camera">На телефоне нет приложения камеры</string>
     <string name="transport_model">Модель</string>
     <string name="transport_description">Описание</string>
     <string name="transport_conditions">Когда на нём можно ехать</string>

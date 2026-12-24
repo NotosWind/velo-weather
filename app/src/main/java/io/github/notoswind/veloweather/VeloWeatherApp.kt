@@ -22,6 +22,9 @@ class VeloWeatherApp : Application() {
         applyThemeMode(container.settingsRepository.settings.value.themeMode)
         MorningForecastNotifier(this).createChannel()
         container.morningForecastScheduler.update()
-        applicationScope.launch { container.transportRepository.addDefaultsOnce() }
+        applicationScope.launch {
+            container.transportRepository.addDefaultsOnce()
+            container.transportRepository.deleteUnusedPhotos()
+        }
     }
 }

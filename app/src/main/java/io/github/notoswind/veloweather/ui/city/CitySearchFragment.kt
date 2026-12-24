@@ -2,7 +2,6 @@ package io.github.notoswind.veloweather.ui.city
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -12,12 +11,12 @@ import androidx.navigation.fragment.findNavController
 import io.github.notoswind.veloweather.R
 import io.github.notoswind.veloweather.data.remote.PlaceDto
 import io.github.notoswind.veloweather.databinding.FragmentCitySearchBinding
-import io.github.notoswind.veloweather.ui.common.EditViewModel
 import io.github.notoswind.veloweather.ui.common.EntryAdapter
 import io.github.notoswind.veloweather.ui.common.ListEntry
 import io.github.notoswind.veloweather.ui.common.appViewModels
 import io.github.notoswind.veloweather.ui.common.collectWhenStarted
 import io.github.notoswind.veloweather.ui.common.hide
+import io.github.notoswind.veloweather.ui.common.openScreen
 import io.github.notoswind.veloweather.ui.common.showError
 import io.github.notoswind.veloweather.ui.common.showLoading
 import io.github.notoswind.veloweather.ui.common.showMessage
@@ -35,11 +34,7 @@ class CitySearchFragment : Fragment(R.layout.fragment_city_search) {
         )
         binding.list.adapter = adapter
         binding.query.doAfterTextChanged { viewModel.setQuery(it?.toString().orEmpty()) }
-        binding.manualButton.setOnClickListener {
-            findNavController().navigate(
-                R.id.cityEditFragment, bundleOf(EditViewModel.ARG_ID to EditViewModel.NEW_ID)
-            )
-        }
+        binding.manualButton.setOnClickListener { openScreen(R.id.cityEditFragment) }
         if (savedInstanceState == null) showKeyboard(binding.query)
 
         collectWhenStarted(viewModel.state) { render(binding, adapter, it) }

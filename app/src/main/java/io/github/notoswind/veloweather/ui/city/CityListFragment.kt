@@ -2,16 +2,14 @@ package io.github.notoswind.veloweather.ui.city
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
 import io.github.notoswind.veloweather.R
 import io.github.notoswind.veloweather.databinding.FragmentListBinding
-import io.github.notoswind.veloweather.ui.common.EditViewModel
 import io.github.notoswind.veloweather.ui.common.EntryAdapter
 import io.github.notoswind.veloweather.ui.common.appViewModels
 import io.github.notoswind.veloweather.ui.common.collectWhenStarted
+import io.github.notoswind.veloweather.ui.common.openScreen
 import io.github.notoswind.veloweather.ui.common.setEmptyState
 
 /** Список городов. Нажатие выбирает город, карандаш открывает правку. */
@@ -31,9 +29,7 @@ class CityListFragment : Fragment(R.layout.fragment_list) {
             onEdit = { openEditor(it.id) },
         )
         binding.list.adapter = adapter
-        binding.addButton.setOnClickListener {
-            findNavController().navigate(R.id.citySearchFragment)
-        }
+        binding.addButton.setOnClickListener { openScreen(R.id.citySearchFragment) }
 
         collectWhenStarted(viewModel.entries) { entries ->
             adapter.submitList(entries)
@@ -41,6 +37,5 @@ class CityListFragment : Fragment(R.layout.fragment_list) {
         }
     }
 
-    private fun openEditor(id: Long) = findNavController()
-        .navigate(R.id.cityEditFragment, bundleOf(EditViewModel.ARG_ID to id))
+    private fun openEditor(id: Long) = openScreen(R.id.cityEditFragment, id)
 }

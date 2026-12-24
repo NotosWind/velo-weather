@@ -2,10 +2,8 @@ package io.github.notoswind.veloweather.ui.journal
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
 import io.github.notoswind.veloweather.R
 import io.github.notoswind.veloweather.data.local.entity.Weather
 import io.github.notoswind.veloweather.databinding.FragmentListBinding
@@ -19,6 +17,7 @@ import io.github.notoswind.veloweather.ui.common.collectWhenStarted
 import io.github.notoswind.veloweather.ui.common.drawable
 import io.github.notoswind.veloweather.ui.common.formatTemperature
 import io.github.notoswind.veloweather.ui.common.label
+import io.github.notoswind.veloweather.ui.common.openScreen
 import io.github.notoswind.veloweather.ui.common.setEmptyState
 import java.time.Instant
 import java.time.ZoneId
@@ -69,6 +68,5 @@ class JournalFragment : Fragment(R.layout.fragment_list) {
         trailing = formatTemperature(temperature),
     )
 
-    private fun openEditor(id: Long) = findNavController()
-        .navigate(R.id.journalEditFragment, bundleOf(EditViewModel.ARG_ID to id))
+    private fun openEditor(id: Long) = openScreen(R.id.journalEditFragment, id)
 }

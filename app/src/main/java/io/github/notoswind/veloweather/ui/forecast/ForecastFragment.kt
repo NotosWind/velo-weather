@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
 import com.google.android.material.tabs.TabLayoutMediator
 import io.github.notoswind.veloweather.R
 import io.github.notoswind.veloweather.databinding.FragmentForecastBinding
@@ -16,6 +15,7 @@ import io.github.notoswind.veloweather.ui.common.collectWhenStarted
 import io.github.notoswind.veloweather.ui.common.drawable
 import io.github.notoswind.veloweather.ui.common.formatTemperature
 import io.github.notoswind.veloweather.ui.common.hide
+import io.github.notoswind.veloweather.ui.common.openScreen
 import io.github.notoswind.veloweather.ui.common.shortName
 import io.github.notoswind.veloweather.ui.common.showError
 import io.github.notoswind.veloweather.ui.common.showLoading
@@ -40,6 +40,8 @@ class ForecastFragment : Fragment(R.layout.fragment_forecast) {
         val binding = FragmentForecastBinding.bind(view)
         val adapter = ForecastDayAdapter()
         binding.dayPager.adapter = adapter
+        binding.dayPager.setPageTransformer(DayPageTransformer())
+        binding.dayTabs.addOnTabSelectedListener(DayTabAnimator())
         TabLayoutMediator(binding.dayTabs, binding.dayPager) { tab, position ->
             val day = adapter.currentList[position]
             val content = ViewDayTabBinding.inflate(layoutInflater, binding.dayTabs, false)
@@ -73,7 +75,7 @@ class ForecastFragment : Fragment(R.layout.fragment_forecast) {
                 R.string.cities_empty_title,
                 R.string.cities_empty_text,
                 R.string.action_choose_city,
-            ) { findNavController().navigate(R.id.cityListFragment) }
+            ) { openScreen(R.id.cityListFragment) }
             is ForecastState.Failed -> binding.loadState.showError(state.error, viewModel::refresh)
             is ForecastState.Content -> {
                 binding.loadState.hide()

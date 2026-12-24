@@ -11,7 +11,6 @@ import androidx.annotation.IdRes
 import androidx.annotation.StringRes
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import io.github.notoswind.veloweather.R
@@ -25,6 +24,7 @@ import io.github.notoswind.veloweather.ui.common.applyThemeMode
 import io.github.notoswind.veloweather.ui.common.collectWhenStarted
 import io.github.notoswind.veloweather.ui.common.formatMinutes
 import io.github.notoswind.veloweather.ui.common.label
+import io.github.notoswind.veloweather.ui.common.openScreen
 import io.github.notoswind.veloweather.ui.common.pickTime
 
 /** Настройки: город, рабочее расписание, журнал замеров, утренний прогноз и оформление. */
@@ -140,7 +140,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
     /** Строка, которая открывает другой экран. */
     private fun ViewSettingsRowBinding.setupLink(@StringRes title: Int, @IdRes destination: Int) {
         rowTitle.setText(title)
-        root.setOnClickListener { findNavController().navigate(destination) }
+        root.setOnClickListener { openScreen(destination) }
     }
 
     /** Строка, которая открывает диалог с выбором одного значения. */

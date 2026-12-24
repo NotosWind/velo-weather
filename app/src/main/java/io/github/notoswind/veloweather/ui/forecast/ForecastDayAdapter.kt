@@ -8,16 +8,15 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import io.github.notoswind.veloweather.R
 import io.github.notoswind.veloweather.databinding.ItemForecastDayBinding
-import io.github.notoswind.veloweather.domain.WeatherIcon
 import io.github.notoswind.veloweather.ui.common.APP_LOCALE
 import io.github.notoswind.veloweather.ui.common.AdviceFormatter
 import io.github.notoswind.veloweather.ui.common.HourRowAdapter
 import io.github.notoswind.veloweather.ui.common.WeatherFormatter
-import io.github.notoswind.veloweather.ui.common.drawable
 import io.github.notoswind.veloweather.ui.common.formatDecimal
 import io.github.notoswind.veloweather.ui.common.label
 import io.github.notoswind.veloweather.ui.common.show
 import io.github.notoswind.veloweather.ui.common.toHourItem
+import io.github.notoswind.veloweather.ui.scene.WeatherScene
 import java.time.format.DateTimeFormatter
 
 /** Страницы прогноза: одна страница — один день. */
@@ -46,7 +45,12 @@ class ForecastDayAdapter :
             val adviceFormatter = AdviceFormatter(context, formatter)
 
             dayTitle.text = day.date.format(TITLE_FORMAT).replaceFirstChar(Char::titlecase)
-            dayIcon.setImageResource(WeatherIcon.of(day.summary.condition, isDay = true).drawable)
+            scene.scene = WeatherScene(
+                condition = day.summary.condition,
+                isDay = true,
+                wind = day.windAlongScreen,
+                precipitation = day.summary.maxPrecipitation.toFloat(),
+            )
             dayTemperature.text = adviceFormatter.temperatureRange(day.summary)
             dayCondition.setText(day.summary.condition.label)
             dayDetails.text = context.getString(

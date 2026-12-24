@@ -2,16 +2,15 @@ package io.github.notoswind.veloweather.ui.transport
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
 import io.github.notoswind.veloweather.R
 import io.github.notoswind.veloweather.databinding.FragmentListBinding
 import io.github.notoswind.veloweather.ui.common.EditViewModel
 import io.github.notoswind.veloweather.ui.common.WeatherFormatter
 import io.github.notoswind.veloweather.ui.common.appViewModels
 import io.github.notoswind.veloweather.ui.common.collectWhenStarted
+import io.github.notoswind.veloweather.ui.common.openScreen
 import io.github.notoswind.veloweather.ui.common.setEmptyState
 import kotlinx.coroutines.flow.combine
 
@@ -19,7 +18,7 @@ import kotlinx.coroutines.flow.combine
 class TransportListFragment : Fragment(R.layout.fragment_list) {
 
     private val viewModel by appViewModels {
-        TransportListViewModel(it.transportRepository, it.settingsRepository)
+        TransportListViewModel(it.transportRepository, it.settingsRepository, it.photoStorage)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -29,7 +28,7 @@ class TransportListFragment : Fragment(R.layout.fragment_list) {
             R.string.transport_empty_title,
             R.string.transport_empty_text,
         )
-        val adapter = TransportAdapter(onClick = { openEditor(it.id) })
+        val adapter = TransportAdapter(viewModel::photoFile) { openEditor(it.id) }
         binding.list.adapter = adapter
         binding.addButton.setOnClickListener { openEditor(EditViewModel.NEW_ID) }
 
@@ -43,6 +42,5 @@ class TransportListFragment : Fragment(R.layout.fragment_list) {
         }
     }
 
-    private fun openEditor(id: Long) = findNavController()
-        .navigate(R.id.transportEditFragment, bundleOf(EditViewModel.ARG_ID to id))
+    private fun openEditor(id: Long) = openScreen(R.id.transportEditFragment, id)
 }

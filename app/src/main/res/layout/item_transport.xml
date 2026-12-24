@@ -27,6 +27,14 @@
                 app:tint="?attr/colorOnPrimaryContainer"
                 tools:src="@drawable/ic_transport_bicycle" />
 
+            <ImageView
+                android:id="@+id/photo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/transport_photo"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
         </FrameLayout>
 
         <LinearLayout

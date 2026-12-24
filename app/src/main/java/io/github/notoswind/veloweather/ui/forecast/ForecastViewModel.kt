@@ -20,6 +20,7 @@ import io.github.notoswind.veloweather.domain.RideWindow
 import io.github.notoswind.veloweather.domain.ShiftPlanner
 import io.github.notoswind.veloweather.domain.WindUnit
 import io.github.notoswind.veloweather.ui.common.localTime
+import io.github.notoswind.veloweather.ui.scene.WeatherScene
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -41,7 +42,12 @@ data class DayForecast(
     val window: RideWindow,
     val advice: RideAdvice?,
     val windUnit: WindUnit,
-)
+) {
+    /** Самый сильный ветер дня в проекции на экран: от него зависит наклон осадков. */
+    val windAlongScreen: Float
+        get() = hours.maxBy { it.windSpeed }
+            .let { WeatherScene.windAlongScreen(it.windSpeed, it.windDirection) }
+}
 
 sealed interface ForecastState {
     data object Loading : ForecastState
