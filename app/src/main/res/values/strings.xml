@@ -1,4 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Велопогода</string>
+
+    <!-- Нижняя панель -->
+    <string name="nav_current">Сейчас</string>
+    <string name="nav_forecast">Прогноз</string>
+    <string name="nav_transport">Транспорт</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Заголовки экранов -->
+    <string name="title_current">Погода сейчас</string>
+    <string name="title_forecast">Прогноз на 5 дней</string>
+    <string name="title_transport">Мой транспорт</string>
+    <string name="title_settings">Настройки</string>
+    <string name="title_cities">Города</string>
+    <string name="title_schedules">Рабочее расписание</string>
+    <string name="title_journal">Журнал замеров</string>
+
+    <!-- Общее -->
+    <string name="value_unknown">—</string>
+    <string name="action_add">Добавить</string>
+    <string name="stub_in_development">Раздел появится на следующем этапе</string>
+
+    <!-- Погода сейчас -->
+    <string name="city_not_selected">Город не выбран</string>
+    <string name="current_stub">Здесь появится текущая погода</string>
+    <string name="section_advice">На чём ехать</string>
+    <string name="advice_stub">Здесь появится совет: какой транспорт выбрать на смену</string>
+    <string name="section_details">Подробности</string>
+    <string name="metric_wind">Ветер</string>
+    <string name="metric_precipitation">Осадки</string>
+    <string name="metric_humidity">Влажность</string>
+    <string name="metric_pressure">Давление</string>
+
+    <!-- Прогноз -->
+    <string name="forecast_stub">Здесь появится почасовой прогноз на этот день</string>
+
+    <!-- Транспорт -->
+    <string name="transport_empty_title">Гараж пуст</string>
+    <string name="transport_empty_text">Добавьте велосипед, электровелосипед или СИМ, чтобы получать советы по погоде</string>
+
+    <!-- Города -->
+    <string name="cities_empty_title">Нет городов</string>
+    <string name="cities_empty_text">Добавьте город, в котором работаете</string>
+
+    <!-- Расписание -->
+    <string name="schedules_empty_title">Нет смен</string>
+    <string name="schedules_empty_text">Укажите часы и дни работы, и прогноз будет учитывать только их</string>
+
+    <!-- Журнал замеров -->
+    <string name="journal_empty_title">Нет замеров</string>
+    <string name="journal_empty_text">Записывайте погоду, которую видите на маршруте</string>
+
+    <!-- Настройки -->
+    <string name="settings_section_work">Работа</string>
+    <string name="settings_city">Город</string>
+    <string name="settings_schedule">Рабочее расписание</string>
+    <string name="settings_schedule_empty">Смены не добавлены</string>
+    <string name="settings_journal">Журнал замеров</string>
+    <string name="settings_journal_hint">Ваши наблюдения за погодой на маршруте</string>
 </resources>

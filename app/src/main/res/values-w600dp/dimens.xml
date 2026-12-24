@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">24dp</dimen>
+    <integer name="list_columns">2</integer>
+    <integer name="metric_columns">4</integer>
+</resources>
