@@ -5,7 +5,6 @@ import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.Filter
-import androidx.annotation.StringRes
 import androidx.core.view.allViews
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.textfield.TextInputLayout
@@ -41,7 +40,7 @@ fun TextInputLayout.requireNumber(range: ClosedFloatingPointRange<Double>): Doub
 class EnumDropdown<T : Enum<T>>(
     private val view: AutoCompleteTextView,
     private val items: List<T>,
-    @StringRes label: (T) -> Int,
+    label: (T) -> Int,
 ) {
     private val labels = items.map { view.context.getString(label(it)) }
 

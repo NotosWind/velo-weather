@@ -27,7 +27,7 @@ import io.github.notoswind.veloweather.ui.common.label
 import io.github.notoswind.veloweather.ui.common.openScreen
 import io.github.notoswind.veloweather.ui.common.pickTime
 
-/** Настройки: город, рабочее расписание, журнал замеров, утренний прогноз и оформление. */
+/** Настройки: город, рабочее расписание, журнал замеров, утренний прогноз, оформление и справка. */
 class SettingsFragment : Fragment(R.layout.fragment_settings) {
 
     private val viewModel by appViewModels {
@@ -53,6 +53,8 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
         binding.scheduleRow.setupLink(R.string.settings_schedule, R.id.scheduleListFragment)
         binding.journalRow.setupLink(R.string.settings_journal, R.id.journalFragment)
         binding.journalRow.rowValue.setText(R.string.settings_journal_hint)
+        binding.helpRow.setupLink(R.string.settings_help, R.id.helpFragment)
+        binding.helpRow.rowValue.setText(R.string.settings_help_hint)
 
         setupMorningForecast(binding)
         binding.windUnitRow.setupChoice(

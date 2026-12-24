@@ -11,6 +11,7 @@ import io.github.notoswind.veloweather.databinding.FragmentCityEditBinding
 import io.github.notoswind.veloweather.ui.common.EditFragment
 import io.github.notoswind.veloweather.ui.common.appViewModels
 import io.github.notoswind.veloweather.ui.common.collectWhenStarted
+import io.github.notoswind.veloweather.ui.common.formatCoordinate
 import io.github.notoswind.veloweather.ui.common.requireNumber
 import io.github.notoswind.veloweather.ui.common.requireText
 import java.time.ZoneId
@@ -46,8 +47,8 @@ class CityEditFragment : EditFragment<City>(R.layout.fragment_city_edit) {
         binding.timeZone.setText(item?.timeZone ?: ZoneId.systemDefault().id, false)
         if (item == null) return
         binding.name.setText(item.name)
-        binding.latitude.setText(item.latitude.toString())
-        binding.longitude.setText(item.longitude.toString())
+        binding.latitude.setText(formatCoordinate(item.latitude))
+        binding.longitude.setText(formatCoordinate(item.longitude))
     }
 
     private fun save() {

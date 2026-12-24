@@ -112,6 +112,21 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <TextView
+            style="@style/Widget.VeloWeather.SectionTitle"
+            android:text="@string/settings_section_about" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.VeloWeather.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <include
+                android:id="@+id/helpRow"
+                layout="@layout/view_settings_row" />
+
+        </com.google.android.material.card.MaterialCardView>
+
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>

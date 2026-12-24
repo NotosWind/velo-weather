@@ -44,16 +44,16 @@ class ForecastDayAdapter :
             val formatter = WeatherFormatter(context, day.windUnit)
             val adviceFormatter = AdviceFormatter(context, formatter)
 
-            dayTitle.text = day.date.format(TITLE_FORMAT).replaceFirstChar(Char::titlecase)
-            scene.scene = WeatherScene(
+            summary.dayTitle.text = day.date.format(TITLE_FORMAT).replaceFirstChar(Char::titlecase)
+            summary.scene.scene = WeatherScene(
                 condition = day.summary.condition,
                 isDay = true,
                 wind = day.windAlongScreen,
                 precipitation = day.summary.maxPrecipitation.toFloat(),
             )
-            dayTemperature.text = adviceFormatter.temperatureRange(day.summary)
-            dayCondition.setText(day.summary.condition.label)
-            dayDetails.text = context.getString(
+            summary.dayTemperature.text = adviceFormatter.temperatureRange(day.summary)
+            summary.dayCondition.setText(day.summary.condition.label)
+            summary.dayDetails.text = context.getString(
                 R.string.day_details,
                 formatter.wind(day.summary.maxWindSpeed),
                 if (day.summary.totalPrecipitation > 0) {

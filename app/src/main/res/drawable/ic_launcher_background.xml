@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endY="108"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#164A52"
+                    android:offset="0" />
+                <item
+                    android:color="#2F8088"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Облако и дорога -->
+    <path
+        android:fillColor="#33FFFFFF"
+        android:pathData="M83,37.5c-0.7,-4.6 -4.7,-8 -9.4,-8 -3.8,0 -7.1,2.2 -8.7,5.4 -4,0.4 -7,3.8 -7,7.8 0,4.3 3.5,7.8 7.8,7.8h16.9c3.6,0 6.5,-2.9 6.5,-6.5 0,-3.4 -2.7,-6.2 -6.1,-6.5z" />
+    <path
+        android:fillColor="#40000000"
+        android:pathData="M0,74.5h108v33.5h-108z" />
+</vector>

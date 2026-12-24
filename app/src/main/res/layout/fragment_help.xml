@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        style="@style/Widget.VeloWeather.Form"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            style="@style/Widget.VeloWeather.SectionTitle"
+            android:text="@string/help_start_title" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.HelpText"
+            android:text="@string/help_start_text" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.SectionTitle"
+            android:text="@string/help_advice_title" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.HelpText"
+            android:text="@string/help_advice_text" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.SectionTitle"
+            android:text="@string/help_forecast_title" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.HelpText"
+            android:text="@string/help_forecast_text" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.SectionTitle"
+            android:text="@string/help_morning_title" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.HelpText"
+            android:text="@string/help_morning_text" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.SectionTitle"
+            android:text="@string/help_journal_title" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.HelpText"
+            android:text="@string/help_journal_text" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.SectionTitle"
+            android:text="@string/help_offline_title" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.HelpText"
+            android:text="@string/help_offline_text" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.SectionTitle"
+            android:text="@string/help_privacy_title" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.HelpText"
+            android:text="@string/help_privacy_text" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.SectionTitle"
+            android:text="@string/help_disclaimer_title" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.HelpText"
+            android:text="@string/help_disclaimer_text" />
+
+        <TextView
+            style="@style/Widget.VeloWeather.SectionTitle"
+            android:text="@string/help_about_title" />
+
+        <TextView
+            android:id="@+id/about"
+            style="@style/Widget.VeloWeather.HelpText"
+            tools:text="@string/help_about_text" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

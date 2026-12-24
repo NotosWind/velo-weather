@@ -94,6 +94,23 @@ class AppDatabaseTest {
     }
 
     @Test
+    fun newForecastReplacesOldOneAndKeepsJournal() = runBlocking {
+        val dao = database.weatherDao()
+        val cityId = database.cityDao().insert(orel)
+        val measurement = rain(cityId).let { it.copy(id = dao.insert(it)) }
+        val old = rain(cityId).copy(source = WeatherSource.HOURLY, temperature = 1.0)
+        val new = old.copy(temperature = 2.0)
+
+        dao.replaceForecast(cityId, listOf(old))
+        dao.replaceForecast(cityId, listOf(new))
+
+        assertEquals(listOf(2.0), dao.observeHourly(cityId).first().map { it.temperature })
+        assertEquals(
+            listOf(measurement), dao.observeBySource(cityId, WeatherSource.MANUAL).first()
+        )
+    }
+
+    @Test
     fun transportCrud() = runBlocking {
         val dao = database.transportDao()
         val scooter = Transport(

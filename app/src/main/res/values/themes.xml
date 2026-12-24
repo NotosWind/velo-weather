@@ -57,6 +57,13 @@
         <item name="trackColorInactive">?attr/colorSurfaceContainerHighest</item>
     </style>
 
+    <style name="Widget.VeloWeather.HelpText" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
     <style name="Widget.VeloWeather.Form" parent="">
         <item name="android:orientation">vertical</item>
         <item name="android:paddingStart">@dimen/form_padding</item>

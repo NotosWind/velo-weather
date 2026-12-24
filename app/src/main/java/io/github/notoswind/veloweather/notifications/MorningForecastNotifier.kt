@@ -1,6 +1,7 @@
 package io.github.notoswind.veloweather.notifications
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -35,6 +36,7 @@ class MorningForecastNotifier(private val context: Context) {
         return hasPermission() && manager.areNotificationsEnabled() && isChannelOn
     }
 
+    @SuppressLint("MissingPermission") // Разрешение проверяет hasPermission().
     fun show(title: String, cityName: String, lines: List<String>) {
         if (!hasPermission()) return
         val openApp = PendingIntent.getActivity(

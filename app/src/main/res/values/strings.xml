@@ -48,12 +48,12 @@
     <string name="unit_mmhg">мм рт. ст.</string>
     <string name="wind_unit_ms">м/с</string>
     <string name="wind_unit_kmh">км/ч</string>
-    <string name="format_wind_ms">%1$s м/с</string>
-    <string name="format_wind_kmh">%1$s км/ч</string>
-    <string name="format_pressure">%1$d мм рт. ст.</string>
-    <string name="format_precipitation">%1$s, %2$s мм</string>
-    <string name="format_millimeters">%1$s мм</string>
-    <string name="format_percent">%1$d %%</string>
+    <string name="format_wind_ms">%1$s\u00A0м/\u2060с</string>
+    <string name="format_wind_kmh">%1$s\u00A0км/\u2060ч</string>
+    <string name="format_pressure">%1$d\u00A0мм\u00A0рт.\u00A0ст.</string>
+    <string name="format_precipitation">%1$s, %2$s\u00A0мм</string>
+    <string name="format_millimeters">%1$s\u00A0мм</string>
+    <string name="format_percent">%1$d\u00A0%%</string>
     <string name="format_temperature_range">%1$s…%2$s</string>
     <string name="format_time_range">%1$s–%2$s</string>
 
@@ -111,7 +111,7 @@
     <string name="reason_cold">холодно, до %1$s</string>
     <string name="reason_wind">ветер до %1$s</string>
     <string name="reason_gusts">порывы до %1$s</string>
-    <string name="reason_precipitation">%1$s до %2$s мм/ч</string>
+    <string name="reason_precipitation">%1$s до %2$s\u00A0мм/\u2060ч</string>
     <string name="reason_snow">снег</string>
     <string name="reason_ice">возможен гололёд</string>
     <string name="reason_thunderstorm">гроза</string>
@@ -124,7 +124,7 @@
 
     <!-- Прогноз -->
     <string name="day_details">Ветер до %1$s, %2$s</string>
-    <string name="day_precipitation">осадки %1$s мм</string>
+    <string name="day_precipitation">осадки %1$s\u00A0мм</string>
 
     <!-- Транспорт -->
     <string name="transport_empty_title">Гараж пуст</string>
@@ -144,13 +144,13 @@
     <string name="transport_conditions">Когда на нём можно ехать</string>
     <string name="transport_min_temperature">Не холоднее %1$s</string>
     <string name="transport_max_wind">Ветер не сильнее %1$s</string>
-    <string name="transport_max_precipitation">Осадки не больше %1$s мм/ч</string>
+    <string name="transport_max_precipitation">Осадки не больше %1$s\u00A0мм/\u2060ч</string>
     <string name="transport_no_precipitation">Только без осадков</string>
     <string name="transport_snow_allowed">Можно ехать по снегу</string>
     <string name="transport_delete_question">Удалить транспорт?</string>
     <string name="format_min_temperature">от %1$s</string>
     <string name="format_max_wind">ветер до %1$s</string>
-    <string name="format_max_precipitation">осадки до %1$s мм/ч</string>
+    <string name="format_max_precipitation">осадки до %1$s\u00A0мм/\u2060ч</string>
     <string name="conditions_no_precipitation">без осадков</string>
     <string name="conditions_snow_ok">снег не мешает</string>
     <string name="conditions_no_snow">не для снега</string>
@@ -234,4 +234,28 @@
     <string name="theme_system">Как в системе</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
+
+    <!-- Справка -->
+    <string name="title_help">Справка</string>
+    <string name="settings_section_about">О приложении</string>
+    <string name="settings_help">Справка</string>
+    <string name="settings_help_hint">Как пользоваться, разрешения и источник данных</string>
+    <string name="help_start_title">С чего начать</string>
+    <string name="help_start_text">Добавьте город на вкладке «Настройки», затем укажите часы и дни своих смен. В гараже уже есть три примера транспорта: поправьте их под себя или удалите.</string>
+    <string name="help_advice_title">Откуда берётся совет</string>
+    <string name="help_advice_text">Приложение берёт прогноз на часы ближайшей смены и сравнивает самую тяжёлую погоду с условиями каждого транспорта: холод, ветер, осадки, снег. Отдельно оно предупреждает о гололёде, грозе и сильных порывах. Условия можно изменить: откройте транспорт и передвиньте ползунки.</string>
+    <string name="help_forecast_title">Прогноз на 5 дней</string>
+    <string name="help_forecast_text">Листайте дни пальцем или нажимайте на них сверху. Часы вашей смены отмечены цветной полосой. Стрелка показывает, куда дует ветер.</string>
+    <string name="help_morning_title">Утренний прогноз</string>
+    <string name="help_morning_text">Включите уведомление в настройках и выберите время. Чтобы увидеть, как оно выглядит, нажмите «Показать пример». Телефон может задержать показ на несколько минут, если экономит заряд.</string>
+    <string name="help_journal_title">Журнал замеров</string>
+    <string name="help_journal_text">Записывайте погоду, которую видите сами. Замеры хранятся отдельно для каждого города и не влияют на прогноз.</string>
+    <string name="help_offline_title">Без интернета</string>
+    <string name="help_offline_text">Показывается последний загруженный прогноз и время, на которое он составлен. Чтобы обновить данные, потяните экран «Сейчас» вниз.</string>
+    <string name="help_privacy_title">Разрешения и данные</string>
+    <string name="help_privacy_text">Интернет нужен, чтобы загружать погоду и искать города. Уведомления нужны только для утреннего прогноза, и включаете их вы сами. Доступ к галерее не запрашивается: приложение получает только выбранный вами снимок.\n\nТранспорт, расписание, фотографии и замеры хранятся на вашем телефоне. На сервер погоды отправляются только координаты города, его часовой пояс и текст поиска.</string>
+    <string name="help_disclaimer_title">Важно</string>
+    <string name="help_disclaimer_text">Совет помогает подготовиться, но не заменяет ваше решение. Смотрите на дорогу и соблюдайте правила движения.</string>
+    <string name="help_about_title">О приложении</string>
+    <string name="help_about_text">Велопогода, версия %1$s.\n\nПогода и поиск городов: Open-Meteo.com, данные по лицензии CC BY 4.0. Названия городов: GeoNames.</string>
 </resources>

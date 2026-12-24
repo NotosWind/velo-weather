@@ -55,7 +55,7 @@ class CurrentWeatherFragment : Fragment(R.layout.fragment_current_weather) {
         }
         binding.hours.adapter = hoursAdapter
         binding.refreshLayout.setOnRefreshListener { viewModel.refresh() }
-        binding.cityName.setOnClickListener { openCities() }
+        binding.current.cityName.setOnClickListener { openCities() }
         collectWhenStarted(viewModel.state) { render(binding, it) }
     }
 
@@ -105,13 +105,13 @@ class CurrentWeatherFragment : Fragment(R.layout.fragment_current_weather) {
                 getString(R.string.offline_banner, getString(error.message))
         }
 
-        binding.cityName.text = state.city.name
-        binding.temperature.text = formatTemperature(weather.temperature)
-        binding.scene.scene = WeatherScene.of(weather, state.now.hour, state.advice)
-        binding.condition.setText(weather.condition.label)
-        binding.feelsLike.text =
+        binding.current.cityName.text = state.city.name
+        binding.current.temperature.text = formatTemperature(weather.temperature)
+        binding.current.scene.scene = WeatherScene.of(weather, state.now.hour, state.advice)
+        binding.current.condition.setText(weather.condition.label)
+        binding.current.feelsLike.text =
             getString(R.string.feels_like, formatTemperature(weather.feelsLike))
-        binding.updatedAt.text = getString(
+        binding.current.updatedAt.text = getString(
             R.string.updated_at, weather.localTime(state.zone).format(updatedFormat)
         )
 

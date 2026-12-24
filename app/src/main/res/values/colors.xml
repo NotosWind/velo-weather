@@ -34,6 +34,4 @@
     <color name="verdict_good">#2E7D32</color>
     <color name="verdict_caution">#A85B00</color>
     <color name="verdict_bad">#B3261E</color>
-
-    <color name="ic_launcher_background">#205A5E</color>
 </resources>

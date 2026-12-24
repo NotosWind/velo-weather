@@ -9,7 +9,8 @@
     android:minHeight="48dp"
     android:orientation="horizontal"
     android:paddingHorizontal="12dp"
-    android:screenReaderFocusable="true">
+    android:screenReaderFocusable="true"
+    tools:targetApi="28">
 
     <TextView
         android:id="@+id/time"

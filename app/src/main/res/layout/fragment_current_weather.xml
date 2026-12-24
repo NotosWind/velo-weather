@@ -12,153 +12,77 @@
         android:visibility="gone"
         tools:visibility="visible">
 
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:paddingBottom="24dp">
-
-        <LinearLayout
+        <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingHorizontal="@dimen/screen_padding">
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="24dp">
 
-            <TextView
-                android:id="@+id/offlineBanner"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:background="@drawable/bg_banner"
-                android:drawablePadding="12dp"
-                android:gravity="center_vertical"
-                android:padding="16dp"
-                android:visibility="gone"
-                app:drawableStartCompat="@drawable/ic_cloud_off"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="?attr/colorOnTertiaryContainer"
-                tools:text="Нет связи" />
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/screen_padding">
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.VeloWeather.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <TextView
+                    android:id="@+id/offlineBanner"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_banner"
+                    android:drawablePadding="12dp"
+                    android:gravity="center_vertical"
+                    android:padding="16dp"
+                    android:visibility="gone"
+                    app:drawableStartCompat="@drawable/ic_cloud_off"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnTertiaryContainer"
+                    tools:text="Нет связи" />
 
-                    <io.github.notoswind.veloweather.ui.scene.WeatherSceneView
-                        android:id="@+id/scene"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                <include
+                    android:id="@+id/current"
+                    layout="@layout/view_current_weather" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:paddingHorizontal="20dp"
-                        android:paddingTop="12dp"
-                        android:paddingBottom="112dp"
-                        app:layout_constraintTop_toTopOf="parent">
+                <TextView
+                    style="@style/Widget.VeloWeather.SectionTitle"
+                    android:text="@string/section_advice" />
 
-                        <TextView
-                            android:id="@+id/cityName"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:background="?attr/selectableItemBackground"
-                            android:drawablePadding="8dp"
-                            android:gravity="center_vertical"
-                            android:minHeight="48dp"
-                            android:textAppearance="?attr/textAppearanceTitleLarge"
-                            android:textColor="@color/on_scene"
-                            app:drawableStartCompat="@drawable/ic_place"
-                            app:drawableTint="@color/on_scene"
-                            tools:text="Орёл" />
+                <include
+                    android:id="@+id/advice"
+                    layout="@layout/view_advice" />
 
-                        <TextView
-                            android:id="@+id/temperature"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textAppearance="@style/TextAppearance.VeloWeather.Temperature"
-                            android:textColor="@color/on_scene"
-                            tools:text="+12°" />
+                <TextView
+                    android:id="@+id/adviceUnavailable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:text="@string/advice_unavailable"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
 
-                        <TextView
-                            android:id="@+id/condition"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textAppearance="?attr/textAppearanceTitleLarge"
-                            android:textColor="@color/on_scene"
-                            tools:text="@string/condition_rain" />
+                <TextView
+                    style="@style/Widget.VeloWeather.SectionTitle"
+                    android:text="@string/section_next_hours" />
 
-                        <TextView
-                            android:id="@+id/feelsLike"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textAppearance="?attr/textAppearanceBodyLarge"
-                            android:textColor="@color/on_scene"
-                            tools:text="Ощущается как +9°" />
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/hours"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/item_hour" />
 
-                        <TextView
-                            android:id="@+id/updatedAt"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textAppearance="?attr/textAppearanceBodySmall"
-                            android:textColor="@color/on_scene"
-                            tools:text="Данные на 24 декабря, 18:45" />
+                <TextView
+                    style="@style/Widget.VeloWeather.SectionTitle"
+                    android:text="@string/section_details" />
 
-                    </LinearLayout>
+                <include
+                    android:id="@+id/metrics"
+                    layout="@layout/view_metrics_grid" />
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
 
-            </com.google.android.material.card.MaterialCardView>
-
-            <TextView
-                style="@style/Widget.VeloWeather.SectionTitle"
-                android:text="@string/section_advice" />
-
-            <include
-                android:id="@+id/advice"
-                layout="@layout/view_advice" />
-
-            <TextView
-                android:id="@+id/adviceUnavailable"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:text="@string/advice_unavailable"
-                android:textAppearance="?attr/textAppearanceBodyLarge"
-                android:textColor="?attr/colorOnSurfaceVariant" />
-
-            <TextView
-                style="@style/Widget.VeloWeather.SectionTitle"
-                android:text="@string/section_next_hours" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/hours"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:listitem="@layout/item_hour" />
-
-            <TextView
-                style="@style/Widget.VeloWeather.SectionTitle"
-                android:text="@string/section_details" />
-
-            <include
-                android:id="@+id/metrics"
-                layout="@layout/view_metrics_grid" />
-
-        </LinearLayout>
-
-    </androidx.core.widget.NestedScrollView>
+        </androidx.core.widget.NestedScrollView>
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 

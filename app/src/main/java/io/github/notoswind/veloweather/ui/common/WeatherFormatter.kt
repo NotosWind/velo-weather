@@ -99,5 +99,8 @@ fun Context.formatShift(schedule: WorkSchedule): String = getString(
 
 private const val COORDINATE_FORMAT = "%.2f, %.2f"
 
+/** Координата для поля ввода: без округления и с точкой. */
+fun formatCoordinate(value: Double): String = value.toBigDecimal().toPlainString()
+
 fun formatCoordinates(latitude: Double, longitude: Double): String =
     String.format(Locale.ROOT, COORDINATE_FORMAT, latitude, longitude)

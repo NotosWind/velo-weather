@@ -97,4 +97,10 @@
         android:label="@string/title_city_search"
         tools:layout="@layout/fragment_city_search" />
 
+    <fragment
+        android:id="@+id/helpFragment"
+        android:name="io.github.notoswind.veloweather.ui.help.HelpFragment"
+        android:label="@string/title_help"
+        tools:layout="@layout/fragment_help" />
+
 </navigation>
