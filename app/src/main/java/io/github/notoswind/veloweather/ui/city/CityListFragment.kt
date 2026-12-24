@@ -31,7 +31,9 @@ class CityListFragment : Fragment(R.layout.fragment_list) {
             onEdit = { openEditor(it.id) },
         )
         binding.list.adapter = adapter
-        binding.addButton.setOnClickListener { openEditor(EditViewModel.NEW_ID) }
+        binding.addButton.setOnClickListener {
+            findNavController().navigate(R.id.citySearchFragment)
+        }
 
         collectWhenStarted(viewModel.entries) { entries ->
             adapter.submitList(entries)

@@ -2,28 +2,82 @@ package io.github.notoswind.veloweather.ui.forecast
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import io.github.notoswind.veloweather.R
 import io.github.notoswind.veloweather.databinding.ItemForecastDayBinding
-import java.time.LocalDate
+import io.github.notoswind.veloweather.domain.WeatherIcon
+import io.github.notoswind.veloweather.ui.common.APP_LOCALE
+import io.github.notoswind.veloweather.ui.common.AdviceFormatter
+import io.github.notoswind.veloweather.ui.common.HourRowAdapter
+import io.github.notoswind.veloweather.ui.common.WeatherFormatter
+import io.github.notoswind.veloweather.ui.common.drawable
+import io.github.notoswind.veloweather.ui.common.formatDecimal
+import io.github.notoswind.veloweather.ui.common.label
+import io.github.notoswind.veloweather.ui.common.show
+import io.github.notoswind.veloweather.ui.common.toHourItem
 import java.time.format.DateTimeFormatter
 
 /** Страницы прогноза: одна страница — один день. */
-class ForecastDayAdapter(
-    private val days: List<LocalDate>,
-) : RecyclerView.Adapter<ForecastDayAdapter.DayViewHolder>() {
-
-    private val titleFormat = DateTimeFormatter.ofPattern("EEEE, d MMMM")
+class ForecastDayAdapter :
+    ListAdapter<DayForecast, ForecastDayAdapter.DayViewHolder>(DayDiff) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = DayViewHolder(
         ItemForecastDayBinding.inflate(LayoutInflater.from(parent.context), parent, false)
     )
 
-    override fun onBindViewHolder(holder: DayViewHolder, position: Int) {
-        holder.binding.dayTitle.text =
-            days[position].format(titleFormat).replaceFirstChar(Char::titlecase)
+    override fun onBindViewHolder(holder: DayViewHolder, position: Int) =
+        holder.bind(getItem(position))
+
+    class DayViewHolder(private val binding: ItemForecastDayBinding) :
+        RecyclerView.ViewHolder(binding.root) {
+
+        private val hoursAdapter = HourRowAdapter()
+
+        init {
+            binding.hours.adapter = hoursAdapter
+        }
+
+        fun bind(day: DayForecast) = with(binding) {
+            val context = root.context
+            val formatter = WeatherFormatter(context, day.windUnit)
+            val adviceFormatter = AdviceFormatter(context, formatter)
+
+            dayTitle.text = day.date.format(TITLE_FORMAT).replaceFirstChar(Char::titlecase)
+            dayIcon.setImageResource(WeatherIcon.of(day.summary.condition, isDay = true).drawable)
+            dayTemperature.text = adviceFormatter.temperatureRange(day.summary)
+            dayCondition.setText(day.summary.condition.label)
+            dayDetails.text = context.getString(
+                R.string.day_details,
+                formatter.wind(day.summary.maxWindSpeed),
+                if (day.summary.totalPrecipitation > 0) {
+                    context.getString(
+                        R.string.day_precipitation, formatDecimal(day.summary.totalPrecipitation)
+                    )
+                } else {
+                    context.getString(R.string.conditions_no_precipitation)
+                },
+            )
+
+            advice.root.isVisible = day.advice != null
+            day.advice?.let { advice.show(adviceFormatter.dayWindow(day.window), it, adviceFormatter) }
+            hoursAdapter.submitList(
+                day.hours.map { it.toHourItem(context, day.zone, day.window, formatter) }
+            )
+        }
     }
 
-    override fun getItemCount() = days.size
+    private object DayDiff : DiffUtil.ItemCallback<DayForecast>() {
+        override fun areItemsTheSame(oldItem: DayForecast, newItem: DayForecast) =
+            oldItem.date == newItem.date
 
-    class DayViewHolder(val binding: ItemForecastDayBinding) : RecyclerView.ViewHolder(binding.root)
+        override fun areContentsTheSame(oldItem: DayForecast, newItem: DayForecast) =
+            oldItem == newItem
+    }
+
+    private companion object {
+        val TITLE_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("EEEE, d MMMM", APP_LOCALE)
+    }
 }

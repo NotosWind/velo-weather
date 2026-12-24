@@ -91,4 +91,10 @@
             app:argType="long" />
     </fragment>
 
+    <fragment
+        android:id="@+id/citySearchFragment"
+        android:name="io.github.notoswind.veloweather.ui.city.CitySearchFragment"
+        android:label="@string/title_city_search"
+        tools:layout="@layout/fragment_city_search" />
+
 </navigation>

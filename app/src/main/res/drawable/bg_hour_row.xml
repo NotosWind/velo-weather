@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Часы смены отмечены полосой -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="?attr/colorSurfaceContainer" />
+                </shape>
+            </item>
+            <item
+                android:gravity="start|fill_vertical"
+                android:width="4dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/shift_marker" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

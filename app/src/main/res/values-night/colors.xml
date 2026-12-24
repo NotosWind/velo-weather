@@ -28,6 +28,7 @@
     <color name="md_surface_container_high">#252B2C</color>
     <color name="md_surface_container_highest">#303636</color>
 
+    <color name="shift_marker">#C4DB4E</color>
     <color name="verdict_good">#8BD48E</color>
     <color name="verdict_caution">#FFB95C</color>
     <color name="verdict_bad">#FFB4AB</color>

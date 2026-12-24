@@ -44,6 +44,50 @@
 
         <TextView
             style="@style/Widget.VeloWeather.SectionTitle"
+            android:text="@string/settings_section_morning" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.VeloWeather.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/morningSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="72dp"
+                    android:paddingHorizontal="20dp"
+                    android:text="@string/settings_morning_enabled"
+                    android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+                <include
+                    android:id="@+id/morningTimeRow"
+                    layout="@layout/view_settings_row" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/workDaysSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="72dp"
+                    android:paddingHorizontal="20dp"
+                    android:text="@string/settings_morning_work_days"
+                    android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+                <include
+                    android:id="@+id/morningPreviewRow"
+                    layout="@layout/view_settings_row" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/Widget.VeloWeather.SectionTitle"
             android:text="@string/settings_section_look" />
 
         <com.google.android.material.card.MaterialCardView

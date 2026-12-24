@@ -16,6 +16,7 @@
     <string name="title_cities">Города</string>
     <string name="title_schedules">Рабочее расписание</string>
     <string name="title_journal">Журнал замеров</string>
+    <string name="title_city_search">Новый город</string>
     <string name="title_city_edit">Город</string>
     <string name="title_schedule_edit">Смена</string>
     <string name="title_journal_edit">Замер погоды</string>
@@ -32,6 +33,14 @@
     <string name="error_required">Заполните это поле</string>
     <string name="error_number_range">Введите число от %1$s до %2$s</string>
 
+    <string name="loading">Загрузка</string>
+    <string name="action_retry">Повторить</string>
+    <string name="action_choose_city">Выбрать город</string>
+    <string name="action_open_settings">Настройки</string>
+    <string name="error_title">Не удалось загрузить данные</string>
+    <string name="error_no_connection">Проверьте подключение к интернету</string>
+    <string name="error_server">Сервис погоды временно не отвечает. Попробуйте позже</string>
+
     <!-- Единицы измерения -->
     <string name="unit_celsius">°C</string>
     <string name="unit_mm">мм</string>
@@ -43,6 +52,9 @@
     <string name="format_wind_kmh">%1$s км/ч</string>
     <string name="format_pressure">%1$d мм рт. ст.</string>
     <string name="format_precipitation">%1$s, %2$s мм</string>
+    <string name="format_millimeters">%1$s мм</string>
+    <string name="format_percent">%1$d %%</string>
+    <string name="format_temperature_range">%1$s…%2$s</string>
     <string name="format_time_range">%1$s–%2$s</string>
 
     <!-- Состояние погоды -->
@@ -70,17 +82,49 @@
 
     <!-- Погода сейчас -->
     <string name="city_not_selected">Город не выбран</string>
-    <string name="current_stub">Здесь появится текущая погода</string>
+    <string name="feels_like">Ощущается как %1$s</string>
+    <string name="updated_at">Данные на %1$s</string>
+    <string name="offline_banner">Показан сохранённый прогноз. %1$s</string>
+    <string name="section_next_hours">Ближайшие 24 часа</string>
+    <string name="section_hours">По часам</string>
+    <string name="wind_hint">%1$s, порывы до %2$s</string>
+    <string name="hour_description">%1$s, %2$s, %3$s, ветер %4$s, %5$s, %6$s</string>
     <string name="section_advice">На чём ехать</string>
-    <string name="advice_stub">Здесь появится совет: какой транспорт выбрать на смену</string>
     <string name="section_details">Подробности</string>
     <string name="metric_wind">Ветер</string>
     <string name="metric_precipitation">Осадки</string>
     <string name="metric_humidity">Влажность</string>
     <string name="metric_pressure">Давление</string>
 
+    <!-- Совет по транспорту -->
+    <string name="advice_no_transport">Добавьте транспорт, чтобы получить совет</string>
+    <string name="advice_any">Подойдёт любой транспорт</string>
+    <string name="advice_best">Лучше ехать: %1$s</string>
+    <string name="advice_careful">Поезжайте осторожно: %1$s</string>
+    <string name="advice_wait">Лучше переждать</string>
+    <string name="advice_replace_pmd">СИМ лучше заменить на «%1$s»: %2$s.</string>
+    <string name="advice_summary">%1$s, %2$s, ветер до %3$s</string>
+    <string name="advice_unavailable">Обновите прогноз, чтобы получить совет</string>
+    <string name="verdict_good">Подходит</string>
+    <string name="verdict_caution">Осторожно</string>
+    <string name="verdict_bad">Не стоит</string>
+    <string name="reason_cold">холодно, до %1$s</string>
+    <string name="reason_wind">ветер до %1$s</string>
+    <string name="reason_gusts">порывы до %1$s</string>
+    <string name="reason_precipitation">%1$s до %2$s мм/ч</string>
+    <string name="reason_snow">снег</string>
+    <string name="reason_ice">возможен гололёд</string>
+    <string name="reason_thunderstorm">гроза</string>
+    <string name="window_upcoming">%1$s, %2$s</string>
+    <string name="window_next_hours">Ближайшие 12 часов</string>
+    <string name="window_shift">Смена %1$s</string>
+    <string name="window_day_off">Смены нет, совет на %1$s</string>
+    <string name="day_today">Сегодня</string>
+    <string name="day_tomorrow">Завтра</string>
+
     <!-- Прогноз -->
-    <string name="forecast_stub">Здесь появится почасовой прогноз на этот день</string>
+    <string name="day_details">Ветер до %1$s, %2$s</string>
+    <string name="day_precipitation">осадки %1$s мм</string>
 
     <!-- Транспорт -->
     <string name="transport_empty_title">Гараж пуст</string>
@@ -113,6 +157,10 @@
     <!-- Города -->
     <string name="cities_empty_title">Нет городов</string>
     <string name="cities_empty_text">Добавьте город, в котором работаете</string>
+    <string name="search_hint">Название города</string>
+    <string name="search_manual">Ввести координаты вручную</string>
+    <string name="search_empty_title">Ничего не найдено</string>
+    <string name="search_empty_text">Проверьте название или введите координаты вручную</string>
     <string name="city_name">Название</string>
     <string name="city_latitude">Широта</string>
     <string name="city_longitude">Долгота</string>
@@ -163,6 +211,16 @@
     </plurals>
     <string name="settings_journal">Журнал замеров</string>
     <string name="settings_journal_hint">Ваши наблюдения за погодой на маршруте</string>
+    <string name="settings_section_morning">Утренний прогноз</string>
+    <string name="settings_morning_enabled">Присылать уведомление</string>
+    <string name="settings_morning_time">Время</string>
+    <string name="settings_morning_work_days">Только в рабочие дни</string>
+    <string name="settings_morning_preview">Показать пример</string>
+    <string name="settings_morning_preview_hint">Уведомление придёт сразу</string>
+    <string name="settings_morning_preview_sent">Готовим уведомление</string>
+    <string name="settings_notifications_blocked">Уведомления запрещены в настройках телефона</string>
+    <string name="channel_morning_name">Утренний прогноз</string>
+    <string name="channel_morning_description">Погода на смену и совет, на чём ехать</string>
     <string name="settings_section_look">Оформление</string>
     <string name="settings_wind_unit">Скорость ветра</string>
     <string name="settings_theme">Тема</string>
