@@ -16,11 +16,57 @@
     <string name="title_cities">Города</string>
     <string name="title_schedules">Рабочее расписание</string>
     <string name="title_journal">Журнал замеров</string>
+    <string name="title_city_edit">Город</string>
+    <string name="title_schedule_edit">Смена</string>
+    <string name="title_journal_edit">Замер погоды</string>
+    <string name="title_transport_edit">Транспорт</string>
 
     <!-- Общее -->
     <string name="value_unknown">—</string>
     <string name="action_add">Добавить</string>
-    <string name="stub_in_development">Раздел появится на следующем этапе</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_edit_named">Изменить: %1$s</string>
+    <string name="delete_warning">Запись нельзя будет восстановить.</string>
+    <string name="error_required">Заполните это поле</string>
+    <string name="error_number_range">Введите число от %1$s до %2$s</string>
+
+    <!-- Единицы измерения -->
+    <string name="unit_celsius">°C</string>
+    <string name="unit_mm">мм</string>
+    <string name="unit_percent">%</string>
+    <string name="unit_mmhg">мм рт. ст.</string>
+    <string name="wind_unit_ms">м/с</string>
+    <string name="wind_unit_kmh">км/ч</string>
+    <string name="format_wind_ms">%1$s м/с</string>
+    <string name="format_wind_kmh">%1$s км/ч</string>
+    <string name="format_pressure">%1$d мм рт. ст.</string>
+    <string name="format_precipitation">%1$s, %2$s мм</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+
+    <!-- Состояние погоды -->
+    <string name="condition_clear">Ясно</string>
+    <string name="condition_partly_cloudy">Переменная облачность</string>
+    <string name="condition_cloudy">Пасмурно</string>
+    <string name="condition_fog">Туман</string>
+    <string name="condition_drizzle">Морось</string>
+    <string name="condition_rain">Дождь</string>
+    <string name="condition_freezing_rain">Ледяной дождь</string>
+    <string name="condition_snow">Снег</string>
+    <string name="condition_thunderstorm">Гроза</string>
+    <string name="precipitation_none">Без осадков</string>
+    <string name="precipitation_rain">Дождь</string>
+    <string name="precipitation_snow">Снег</string>
+    <string name="precipitation_mixed">Дождь со снегом</string>
+    <string name="wind_north">Северный</string>
+    <string name="wind_north_east">Северо-восточный</string>
+    <string name="wind_east">Восточный</string>
+    <string name="wind_south_east">Юго-восточный</string>
+    <string name="wind_south">Южный</string>
+    <string name="wind_south_west">Юго-западный</string>
+    <string name="wind_west">Западный</string>
+    <string name="wind_north_west">Северо-западный</string>
 
     <!-- Погода сейчас -->
     <string name="city_not_selected">Город не выбран</string>
@@ -39,24 +85,88 @@
     <!-- Транспорт -->
     <string name="transport_empty_title">Гараж пуст</string>
     <string name="transport_empty_text">Добавьте велосипед, электровелосипед или СИМ, чтобы получать советы по погоде</string>
+    <string name="category_bicycle">Велосипед</string>
+    <string name="category_ebike">Электровелосипед</string>
+    <string name="category_pmd">СИМ</string>
+    <string name="transport_model">Модель</string>
+    <string name="transport_description">Описание</string>
+    <string name="transport_conditions">Когда на нём можно ехать</string>
+    <string name="transport_min_temperature">Не холоднее %1$s</string>
+    <string name="transport_max_wind">Ветер не сильнее %1$s</string>
+    <string name="transport_max_precipitation">Осадки не больше %1$s мм/ч</string>
+    <string name="transport_no_precipitation">Только без осадков</string>
+    <string name="transport_snow_allowed">Можно ехать по снегу</string>
+    <string name="transport_delete_question">Удалить транспорт?</string>
+    <string name="format_min_temperature">от %1$s</string>
+    <string name="format_max_wind">ветер до %1$s</string>
+    <string name="format_max_precipitation">осадки до %1$s мм/ч</string>
+    <string name="conditions_no_precipitation">без осадков</string>
+    <string name="conditions_snow_ok">снег не мешает</string>
+    <string name="conditions_no_snow">не для снега</string>
+    <string name="default_bicycle_model">Городской велосипед</string>
+    <string name="default_bicycle_description">Не боится дождя и снега, заряжать не нужно. На дальние заказы уходит больше сил.</string>
+    <string name="default_ebike_model">Электровелосипед</string>
+    <string name="default_ebike_description">Помогает против ветра и в горку. В мороз батарея садится быстрее.</string>
+    <string name="default_pmd_model">Электросамокат</string>
+    <string name="default_pmd_description">Быстрый и лёгкий в сухую погоду. Маленькие колёса скользят на мокром асфальте и льду.</string>
 
     <!-- Города -->
     <string name="cities_empty_title">Нет городов</string>
     <string name="cities_empty_text">Добавьте город, в котором работаете</string>
+    <string name="city_name">Название</string>
+    <string name="city_latitude">Широта</string>
+    <string name="city_longitude">Долгота</string>
+    <string name="city_time_zone">Часовой пояс</string>
+    <string name="city_time_zone_invalid">Выберите часовой пояс из списка</string>
+    <string name="city_duplicate">Город с такими координатами уже есть</string>
+    <string name="city_delete_question">Удалить город и его погоду?</string>
 
     <!-- Расписание -->
     <string name="schedules_empty_title">Нет смен</string>
     <string name="schedules_empty_text">Укажите часы и дни работы, и прогноз будет учитывать только их</string>
+    <string name="schedule_user">Имя курьера</string>
+    <string name="schedule_hours">Начало и конец смены</string>
+    <string name="schedule_overnight">Смена закончится на следующий день</string>
+    <string name="schedule_days">Рабочие дни</string>
+    <string name="schedule_days_required">Выберите хотя бы один день</string>
+    <string name="schedule_every_day">Каждый день</string>
+    <string name="schedule_subtitle">%1$s · %2$s</string>
+    <string name="schedule_delete_question">Удалить смену?</string>
 
     <!-- Журнал замеров -->
     <string name="journal_empty_title">Нет замеров</string>
     <string name="journal_empty_text">Записывайте погоду, которую видите на маршруте</string>
+    <string name="journal_no_city_title">Сначала выберите город</string>
+    <string name="journal_no_city_text">Замеры сохраняются для выбранного города</string>
+    <string name="journal_subtitle">%1$s · %2$s, %3$s</string>
+    <string name="journal_delete_question">Удалить замер?</string>
+    <string name="weather_condition">Состояние погоды</string>
+    <string name="weather_temperature">Температура</string>
+    <string name="weather_feels_like">Ощущается как</string>
+    <string name="weather_wind_speed">Скорость ветра</string>
+    <string name="weather_wind_direction">Направление ветра</string>
+    <string name="weather_precipitation">Осадки</string>
+    <string name="weather_precipitation_amount">За час</string>
+    <string name="weather_humidity">Влажность</string>
+    <string name="weather_pressure">Давление</string>
 
     <!-- Настройки -->
     <string name="settings_section_work">Работа</string>
     <string name="settings_city">Город</string>
     <string name="settings_schedule">Рабочее расписание</string>
     <string name="settings_schedule_empty">Смены не добавлены</string>
+    <plurals name="settings_schedule_count">
+        <item quantity="one">%d смена</item>
+        <item quantity="few">%d смены</item>
+        <item quantity="many">%d смен</item>
+        <item quantity="other">%d смены</item>
+    </plurals>
     <string name="settings_journal">Журнал замеров</string>
     <string name="settings_journal_hint">Ваши наблюдения за погодой на маршруте</string>
+    <string name="settings_section_look">Оформление</string>
+    <string name="settings_wind_unit">Скорость ветра</string>
+    <string name="settings_theme">Тема</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
 </resources>

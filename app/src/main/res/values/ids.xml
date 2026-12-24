@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="day_monday" type="id" />
+    <item name="day_tuesday" type="id" />
+    <item name="day_wednesday" type="id" />
+    <item name="day_thursday" type="id" />
+    <item name="day_friday" type="id" />
+    <item name="day_saturday" type="id" />
+    <item name="day_sunday" type="id" />
+</resources>

@@ -47,4 +47,48 @@
         android:label="@string/title_journal"
         tools:layout="@layout/fragment_list" />
 
+    <fragment
+        android:id="@+id/cityEditFragment"
+        android:name="io.github.notoswind.veloweather.ui.city.CityEditFragment"
+        android:label="@string/title_city_edit"
+        tools:layout="@layout/fragment_city_edit">
+        <argument
+            android:name="id"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scheduleEditFragment"
+        android:name="io.github.notoswind.veloweather.ui.schedule.ScheduleEditFragment"
+        android:label="@string/title_schedule_edit"
+        tools:layout="@layout/fragment_schedule_edit">
+        <argument
+            android:name="id"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/journalEditFragment"
+        android:name="io.github.notoswind.veloweather.ui.journal.JournalEditFragment"
+        android:label="@string/title_journal_edit"
+        tools:layout="@layout/fragment_journal_edit">
+        <argument
+            android:name="id"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/transportEditFragment"
+        android:name="io.github.notoswind.veloweather.ui.transport.TransportEditFragment"
+        android:label="@string/title_transport_edit"
+        tools:layout="@layout/fragment_transport_edit">
+        <argument
+            android:name="id"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
 </navigation>

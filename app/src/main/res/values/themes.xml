@@ -30,6 +30,7 @@
         <item name="colorSurfaceContainerHighest">@color/md_surface_container_highest</item>
         <item name="android:colorBackground">@color/md_surface</item>
         <item name="colorOnBackground">@color/md_on_surface</item>
+        <item name="sliderStyle">@style/Widget.VeloWeather.Slider</item>
     </style>
 
     <style name="Widget.VeloWeather.Card" parent="Widget.Material3.CardView.Filled">
@@ -50,5 +51,17 @@
         <item name="android:layout_marginBottom">8dp</item>
         <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
         <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+    </style>
+
+    <style name="Widget.VeloWeather.Slider" parent="Widget.Material3.Slider">
+        <item name="trackColorInactive">?attr/colorSurfaceContainerHighest</item>
+    </style>
+
+    <style name="Widget.VeloWeather.Form" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/form_padding</item>
+        <item name="android:paddingEnd">@dimen/form_padding</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">24dp</item>
     </style>
 </resources>
